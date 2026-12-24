@@ -1,0 +1,29 @@
+digraph G {
+  graph [bgcolor="#F7F8FA", pad="0.28", nodesep="0.33", ranksep="0.5", fontname="DejaVu Sans", label="RESEARCH TO EXECUTION  |  ANONYMISED SYSTEM MAP", labelloc=t, labeljust=l, fontsize=16, fontcolor="#263446", dpi=150, splines=polyline];
+  node [shape=box, style="rounded,filled", fillcolor="white", color="#B9C9D8", penwidth=1.4, fontname="DejaVu Sans", fontcolor="#192B3D", fontsize=11, margin="0.19,0.13"];
+  edge [color="#678397", arrowsize=.7, penwidth=1.4, fontname="DejaVu Sans", fontsize=9, fontcolor="#536878"];
+  data [label="Market & event APIs\nCompleted sessions / calendar"];
+  supervisor [label="Runtime supervisor\nScheduling and restart handling"];
+  {rank=same; data; supervisor;}
+  research [label="RESEARCH & SIGNALS\nPrivate frozen model\nRanked after-close candidates", fillcolor="#DDE6EE"];
+  review [label="REVIEW & RISK\nTelegram approve / reject\nPre-open portfolio revalidation",fillcolor="#E7F0EB",color="#A2BFAE"];
+  exec [label="EXECUTION\nIBKR coordinator\nOrder intent + submission",fillcolor="#E7F0EB",color="#A2BFAE"];
+  {rank=same; research; review; exec;}
+  data -> research;
+  data -> review [style=dashed];
+  supervisor -> research [style=dashed,constraint=false];
+  supervisor -> review [style=dashed];
+  supervisor -> exec [style=dashed];
+  research -> review -> exec;
+  ledger [label="Durable SQLite state\nCandidates / approvals / intents / positions", fillcolor="#DDE6EE"];
+  broker [label="Broker evidence\nOrders / executions / positions"];
+  recover [label="Reconciliation\nProtect confirmed fills / block unknowns",fillcolor="#E7F0EB",color="#A2BFAE"];
+  {rank=same; ledger; recover; broker;}
+  research -> ledger [style=dashed];
+  review -> ledger [style=dashed,dir=both];
+  exec -> broker;
+  recover -> broker [dir=back];
+  ledger -> recover [style=dashed,dir=both];
+  note [label="Solid: decision and evidence flow     ·     Dashed: supervision, context and local state",shape=plaintext,style="",fontcolor="#536878",fontsize=10];
+  ledger -> note [style=invis]; recover -> note [style=invis]; broker -> note [style=invis];
+}

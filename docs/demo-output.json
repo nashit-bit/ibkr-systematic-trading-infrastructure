@@ -1,0 +1,45 @@
+[
+  {
+    "stage": "approval",
+    "approved": "A",
+    "rejected": "B"
+  },
+  {
+    "stage": "preopen",
+    "intent": "demo:A"
+  },
+  {
+    "stage": "submission",
+    "orders": 1
+  },
+  {
+    "stage": "restart_audit",
+    "findings": [
+      {
+        "intent": "demo:A",
+        "action": "PROTECT",
+        "detail": "confirmed simulated fill needs matching protection"
+      }
+    ]
+  },
+  {
+    "stage": "after_protection",
+    "findings": [
+      {
+        "intent": "demo:A",
+        "action": "RECONCILED",
+        "detail": "confirmed fill and matching protection"
+      }
+    ]
+  },
+  {
+    "stage": "unknown_exposure",
+    "findings": [
+      {
+        "intent": "ACCOUNT",
+        "action": "BLOCK",
+        "detail": "untracked position or protective order"
+      }
+    ]
+  }
+]

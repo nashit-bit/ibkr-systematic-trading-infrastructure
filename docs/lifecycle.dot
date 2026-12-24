@@ -1,0 +1,20 @@
+digraph G {
+  graph [bgcolor="#F7F8FA", pad="0.25", ranksep="0.45", nodesep="0.28", fontname="DejaVu Sans", label="SESSION LIFECYCLE  |  DECISION IS NOT EXECUTION", labelloc=t, labeljust=l, fontsize=16, fontcolor="#263446", dpi=150];
+  node [shape=box, style="rounded,filled", fillcolor="white", color="#B9C9D8", penwidth=1.4, fontname="DejaVu Sans", fontcolor="#192B3D", fontsize=11, margin="0.16,0.10"];
+  edge [color="#678397", arrowsize=.7, penwidth=1.4,fontname="DejaVu Sans",fontsize=9,fontcolor="#536878"];
+  close [label="Completed session\nGenerate ranked candidates"];
+  review [label="Sequential review\nOne unresolved item"];
+  skip [label="Rejected / expired\nNo order",fillcolor="#F7E8E5",color="#D4A49B"];
+  gate [label="Pre-open revalidation\nApproval + state + portfolio gates",fillcolor="#DDE6EE"];
+  refuse [label="Gate fails\nNo submission",fillcolor="#F7E8E5",color="#D4A49B"];
+  order [label="Persist intent\nSubmit through IBKR"];
+  fills [label="Observe actual fills\nReconcile against saved state"];
+  stop [label="Maintain protective orders\nManage subsequent exits",fillcolor="#E7F0EB",color="#A2BFAE"];
+  close -> review; review -> gate [label=" approved"];
+  review -> skip [label=" rejected / expired"];
+  gate -> refuse [label=" refused"];
+  gate -> order [label=" admitted"];
+  order -> fills -> stop;
+  {rank=same; review; skip;}
+  {rank=same; gate; refuse;}
+}

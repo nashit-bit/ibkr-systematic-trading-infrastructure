@@ -1,0 +1,18 @@
+digraph G {
+  graph [bgcolor="#F7F8FA", pad="0.26", ranksep="0.44", nodesep="0.27", fontname="DejaVu Sans", label="RECOVERY  |  BROKER TRUTH BEFORE ACTION", labelloc=t, labeljust=l, fontsize=16, fontcolor="#263446", dpi=150, splines=polyline];
+  node [shape=box, style="rounded,filled", fillcolor="white", color="#B9C9D8", penwidth=1.4, fontname="DejaVu Sans", fontcolor="#192B3D", fontsize=11, margin="0.15,0.12"];
+  edge [color="#678397", arrowsize=.7, penwidth=1.4, fontname="DejaVu Sans", fontsize=9,fontcolor="#536878"];
+  local [label="Saved execution intents"];
+  broker [label="Broker positions, orders\nand execution evidence"];
+  compare [label="Reconcile identities, quantities,\nstatuses and protective orders",fillcolor="#DDE6EE"];
+  {rank=same; local; broker;}
+  local -> compare; broker -> compare;
+  block [label="BLOCK\nUnknown or conflicting evidence",fillcolor="#F7E8E5",color="#D4A49B"];
+  review [label="REVIEW / WAIT\nAmbiguous or pending order",fillcolor="#F7F0DE",color="#D3BE87"];
+  protect [label="PROTECT\nConfirmed unprotected exposure",fillcolor="#E7F0EB",color="#A2BFAE"];
+  done [label="RECONCILED\nConfirmed and protected",fillcolor="#E7F0EB",color="#A2BFAE"];
+  compare -> block; compare -> review; compare -> protect; compare -> done;
+  {rank=same; block; review; protect; done;}
+  note [label="Illustrative classification, not live order advice.\nUnknown state is not silently adopted or blindly retried.",shape=plaintext,style="",fontcolor="#536878",fontsize=10];
+  block -> note [style=invis]; done -> note [style=invis];
+}
